@@ -33,8 +33,8 @@ Times are in seconds from the start of the audio file listed in FILENAME (if
 the file is a cut of a longer recording, use times in the cut). Step 02 sums,
 for each diarization speaker, how long they talk inside the marks; the one
 that talks the most is renamed to the file name's prefix ("shelton") in the
-transcript JSON, the _words.txt / _sentences.txt label tracks, and the
-features table. The other voices keep their SPEAKER_xx labels. The
+transcript JSON, the _words.txt label track (step 02), the _sentences.txt
+label track and the features table (step 05). The other voices keep their SPEAKER_xx labels. The
 diarization files themselves are left unchanged.
 
 Choosing the marks:

@@ -59,7 +59,8 @@ RECORDINGS_DONE_CSV = AUDIO_METADATA.parent / "recordings_done.csv"
 DENOISED_PREFIX = "denoised_"   # step 01 output names: denoised_<stem>.flac
 CROWD_PREFIX    = "noise_"      #                       noise_<stem>.flac
 
-DEFAULT_SPEAKER = "SPEAKER_00"  # step 05: label of words without a speaker (outside every diarization turn)
+DEFAULT_SPEAKER = "UNKNOWN"     # step 05: label of words without a speaker (outside every diarization turn);
+                                # not a SPEAKER_xx name, so it is not mistaken for a diarization voice
 
 # ---------------------------------------------------------------------------
 # Step 01: speech / crowd separation (GTCRN denoiser, 16 kHz)

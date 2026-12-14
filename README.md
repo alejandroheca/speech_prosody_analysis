@@ -92,7 +92,7 @@ reads this file. It uses these columns:
 | Column | Values | Step | Meaning |
 |---|---|---|---|
 | `FILENAME` | e.g. `mlk_1963_dream.wav` | all | Audio file name in `data/audio/raw/`. The name without extension names every output; its prefix up to the first `_` is the speaker's name. |
-| `DIARIZATION_NEEDED` | 1 / 0 | 2 | 1: several people speak (interview, debate, Q&A). The recording is diarized, and each word gets the speaker whose turn overlaps it most (`SPEAKER_00`, `SPEAKER_01`, ...). 0: every word gets the speaker's name from the file name. |
+| `DIARIZATION_NEEDED` | 1 / 0 | 2 | 1: several people speak (interview, debate, Q&A). The recording is diarized, and each word gets the speaker whose turn overlaps it most (`SPEAKER_00`, `SPEAKER_01`, ...); a word outside every turn gets `UNKNOWN`. 0: every word gets the speaker's name from the file name. |
 | `ACTIVE_CROWD` | 1 / 0 | 4, 5 | 1: an audience reacts to the speaker, so the crowd is detected (step 4) and its loudness is measured in the gaps between chunks or sentences (step 5). 0: the gaps contain other speakers or silence, and the crowd columns stay empty. |
 | `ONSET_S1`, `OFFSET_S1`, `ONSET_S2`, `OFFSET_S2` | seconds | 2 | Optional, for diarized recordings. One or two stretches where only the target speaker talks. The diarization speaker that talks most within them gets the speaker's name from the file name; the other voices keep their `SPEAKER_xx` labels. Leave both cells of a pair empty if unused. |
 
@@ -181,8 +181,8 @@ data/
   audio/separated/noise/pass01/noise_<name>.flac         crowd (step 1)
   derived/diarization/                                   speaker turns, diarized recordings only (step 2)
   derived/transcripts/<name>.json                        WhisperX segments and words, with times and speakers (step 2)
-  derived/transcripts/<name>_*.txt                       label tracks: chunks, words, WhisperX segments (step 2)
-  derived/features/<name>_sentences.txt                  label track: the final sentences (step 5)
+  derived/transcripts/<name>_*.txt                       label tracks: chunks, words with their speaker (step 2)
+  derived/features/<name>_sentences.txt                  label track: the final sentences, each with its speaker (step 5)
   derived/crowd_cnn/<name>_crowd_cnn.txt                 crowd regions, label track (step 4)
   derived/features/<name>_chunk_features.csv             one row per speech chunk (step 5)
   derived/features/<name>_sentence_features.csv          one row per sentence (step 5)

@@ -36,8 +36,8 @@ Outputs, per recording (config.TRANSCRIPT_DIR; recordings with a JSON are
 skipped):
   <name>.json                 WhisperX segments with their words (chunk, speaker)
   <name>_silero_chunks.txt    Audacity labels: VAD chunks, ends trimmed (step 4)
-  <name>_words.txt            Audacity labels: words (after step 4)
-  <name>_sentences.txt        Audacity labels: WhisperX segments (step 05 writes the final sentences)
+  <name>_words.txt            Audacity labels: words (after step 4), with their speaker
+(the sentences label track, with each sentence's speaker, is written by step 05)
 and, for diarized recordings (config.DIARIZATION_DIR):
   denoised_<name>_diarization.json, denoised_<name>.rttm
 """
@@ -89,8 +89,7 @@ def transcribe_recording(audio_path: Path, models: dict, rec: Recording) -> None
     is_diarized = rec.diarize
     stem = clean_stem(audio_path.stem)
     out = {name: config.TRANSCRIPT_DIR / f"{stem}{suffix}" for name, suffix in (
-        ("json", ".json"), ("chunks", "_silero_chunks.txt"), ("words", "_words.txt"),
-        ("sentences", "_sentences.txt"))}
+        ("json", ".json"), ("chunks", "_silero_chunks.txt"), ("words", "_words.txt"))}
     print(f"\n{'=' * 60}\n[File] {audio_path.name}  (diarize={is_diarized})")
     if out["json"].exists():
         print(f"  [skip] JSON already exists: {out['json'].name}")
@@ -163,10 +162,7 @@ def transcribe_recording(audio_path: Path, models: dict, rec: Recording) -> None
     }, indent=2), encoding="utf-8")
     write_audacity_labels(out["words"], [
         (w["start"], w["end"], w["word"] + _speaker_label(w)) for w in words])
-    write_audacity_labels(out["sentences"], [
-        (s["start"], s["end"], s["text"].replace("\t", " ").replace("\n", " ") + _speaker_label(s))
-        for s in sentences])
-    print(f"  [Saved] {out['json'].name}  (+ silero_chunks.txt, words.txt, sentences.txt)")
+    print(f"  [Saved] {out['json'].name}  (+ silero_chunks.txt, words.txt)")
     print(f"  [Done]  Elapsed: {format_hms(time.time() - t_start)}")
 
 
