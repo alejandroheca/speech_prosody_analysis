@@ -149,6 +149,30 @@ through environment variables that override `config.py`:
 `CROWD_DIARIZATION_DEVICE`, `CROWD_WHISPER_DEVICE`, `CROWD_CNN_DEVICE`
 (`cuda`) and `CROWD_WHISPER_COMPUTE_TYPE` (`float16`).
 
+## Try the examples
+
+`data/audio/examples/` holds two short recordings and their metadata file
+(`recordings.csv`). Without your own `data/recordings.xlsx`, as right after
+cloning, the pipeline runs on them:
+
+| Recording | Length | What it shows |
+|---|---|---|
+| `reagan_1987_brandenburg_gate_speech_crowd_example.flac` | 38 s | A speech to an audience (`ACTIVE_CROWD = 1`): crowd detection and crowd features. One speaker, no diarization. |
+| `warren_2013_banking_hearing_diarization_example.flac` | 68 s | A Senate hearing, Elizabeth Warren questioning a witness (`DIARIZATION_NEEDED = 1`): diarization, with speaker marks (1-12 s and 37-44 s) that name Warren's voice "warren". |
+
+Both are public-domain recordings (US government works, from Wikimedia
+Commons), mono 16 kHz FLAC. After the installation and models steps above,
+and with `HF_TOKEN` set (for the diarization of the hearing), run:
+
+```
+./run_all.sh
+```
+
+The outputs go to `data/derived/` (see Outputs below), and
+`recordings_done.csv` is written next to the metadata file. Once you add your
+own `data/recordings.xlsx` and recordings in `data/audio/raw/`, the pipeline
+runs on those instead.
+
 ## Outputs
 
 ```
@@ -206,7 +230,8 @@ amplitude, so recordings with different gain are comparable.
 run_all.sh                                         runs them in order
 envs/                                              Conda environments
 models/                                            GTCRN model (not included)
-data/                                              recordings and outputs (not included)
+data/                                              recordings and outputs (not included),
+  audio/examples/                                  except two example recordings
 prosodic_features/
   config.py            paths and parameters
   metadata.py          metadata file

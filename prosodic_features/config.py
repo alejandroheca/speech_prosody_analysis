@@ -22,8 +22,20 @@ MODELS_DIR = Path(os.environ.get("CROWD_MODELS_DIR", REPO_DIR / "models"))
 # ---------------------------------------------------------------------------
 # Recordings metadata: one row per recording; every step processes the
 # recordings listed here (see metadata.py). Only read, never modified.
+#
+# Your own recordings: DATA_DIR/recordings.xlsx and the audio in
+# DATA_DIR/audio/raw/. Without DATA_DIR/recordings.xlsx (e.g. right after
+# cloning the repository), the pipeline runs on the two example recordings in
+# DATA_DIR/audio/examples/, listed in the recordings.csv next to them.
+# CROWD_AUDIO_METADATA and CROWD_RAW_AUDIO_DIR override both.
 # ---------------------------------------------------------------------------
-AUDIO_METADATA = Path(os.environ.get("CROWD_AUDIO_METADATA", DATA_DIR / "recordings.xlsx"))
+EXAMPLES_DIR = DATA_DIR / "audio" / "examples"
+USE_EXAMPLES = ("CROWD_AUDIO_METADATA" not in os.environ
+                and not (DATA_DIR / "recordings.xlsx").exists()
+                and (EXAMPLES_DIR / "recordings.csv").exists())
+AUDIO_METADATA = Path(os.environ.get(
+    "CROWD_AUDIO_METADATA",
+    EXAMPLES_DIR / "recordings.csv" if USE_EXAMPLES else DATA_DIR / "recordings.xlsx"))
 METADATA_FILENAME_COLUMN = "FILENAME"             # audio file name, e.g. mlk_1963_dream.wav
 METADATA_DIARIZE_COLUMN  = "DIARIZATION_NEEDED"   # 1 / 0: diarize (step 02)
 METADATA_CROWD_COLUMN    = "ACTIVE_CROWD"         # 1 / 0: detect the crowd and measure its loudness (steps 04, 05)
@@ -32,7 +44,8 @@ METADATA_CROWD_COLUMN    = "ACTIVE_CROWD"         # 1 / 0: detect the crowd and 
 # within them gets the target speaker's name (step 02; see metadata.speaker_name).
 METADATA_MARK_COLUMNS    = [("ONSET_S1", "OFFSET_S1"), ("ONSET_S2", "OFFSET_S2")]
 
-RAW_AUDIO_DIR   = Path(os.environ.get("CROWD_RAW_AUDIO_DIR", DATA_DIR / "audio" / "raw"))  # input of steps 01, 03
+RAW_AUDIO_DIR   = Path(os.environ.get(                                    # input of steps 01, 03
+    "CROWD_RAW_AUDIO_DIR", EXAMPLES_DIR if USE_EXAMPLES else DATA_DIR / "audio" / "raw"))
 DENOISED_DIR    = DATA_DIR / "audio" / "separated" / "denoised" / "pass01"  # speech (step 01)
 CROWD_DIR       = DATA_DIR / "audio" / "separated" / "noise" / "pass01"     # crowd = mix - speech (step 01)
 DIARIZATION_DIR = DATA_DIR / "derived" / "diarization"                    # step 02 (diarized recordings)

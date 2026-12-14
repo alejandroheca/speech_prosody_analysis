@@ -5,6 +5,7 @@ data/*
 !data/audio/
 data/audio/*
 !data/audio/examples/
+data/audio/examples/recordings_done.csv
 models/*
 !models/README.md
 
