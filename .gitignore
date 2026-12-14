@@ -1,6 +1,12 @@
-# data and models are not part of the repository (see README)
+# data and models are not part of the repository (see README), except the
+# example recordings in data/audio/raw/examples/
 data/*
 !data/README.md
+!data/audio/
+data/audio/*
+!data/audio/raw/
+data/audio/raw/*
+!data/audio/raw/examples/
 models/*
 !models/README.md
 
